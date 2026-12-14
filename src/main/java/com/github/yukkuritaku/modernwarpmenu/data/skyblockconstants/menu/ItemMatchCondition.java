@@ -151,6 +151,7 @@ public record ItemMatchCondition(int inventorySlot,
             }
             return true;
         } else {
+            LOGGER.warn("ItemStack is empty");
             return false;
         }
     }

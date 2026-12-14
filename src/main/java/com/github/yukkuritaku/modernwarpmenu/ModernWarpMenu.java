@@ -38,10 +38,15 @@ public class ModernWarpMenu implements ClientModInitializer {
 	public void onInitializeClient() {
 		SettingsManager.init();
 		ModernWarpMenuCommand.registerCommands();
-		FabricLoader.getInstance().getModContainer(MOD_ID).ifPresent(modContainer -> ResourceLoader.registerBuiltinPack(Identifier.fromNamespaceAndPath(MOD_ID, "ultra_wide_layout"),
+		FabricLoader.getInstance().getModContainer(MOD_ID).ifPresent(modContainer -> ResourceLoader.registerBuiltinPack(Identifier.fromNamespaceAndPath(MOD_ID, "ultra_wide_layout_219"),
                 modContainer,
                 Component.literal("21:9 Ultra wide layout pack"),
                 PackActivationType.NORMAL));
+		//TODO Port 32:9 layout then enable it
+		/*FabricLoader.getInstance().getModContainer(MOD_ID).ifPresent(modContainer -> ResourceLoader.registerBuiltinPack(Identifier.fromNamespaceAndPath(MOD_ID, "ultra_wide_layout_329"),
+				modContainer,
+				Component.literal("32:9 Ultra wide layout pack"),
+				PackActivationType.NORMAL));*/
 		ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(Identifier.fromNamespaceAndPath(MOD_ID, "skyblock_constants"), this.skyBlockConstantsManager);
 		ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(Identifier.fromNamespaceAndPath(MOD_ID, "layouts"), this.layoutManager);
 		new ChatListener().registerEvents();

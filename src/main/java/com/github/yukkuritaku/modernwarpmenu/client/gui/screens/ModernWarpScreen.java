@@ -322,7 +322,7 @@ public class ModernWarpScreen extends CustomContainerScreen {
                 }
             }, Supplier::get));
         }
-        if (SettingsManager.get().general.showIslandBrowserButton) {
+        if (SettingsManager.get().general.showIslandBrowserButton && !(this instanceof RiftFastTravelScreen)) {
             this.addIslandBrowserButton();
         }
 

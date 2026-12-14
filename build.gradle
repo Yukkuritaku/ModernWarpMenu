@@ -86,6 +86,8 @@ dependencies {
 	compileOnly "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"
     compileOnly "com.operationpotato:skyblock-item-list-api:${project.itemlist_version}"
 	compileOnly "maven.modrinth:skyblocker-liap:${project.skyblocker_version}"
+	// Reliable Recipe Viewer (RRV)
+	compileOnly "maven.modrinth:rrv:${project.rrv_version}"
 	include(implementation("me.fallenbreath:conditional-mixin-fabric:${project.conditional_mixin_version}"))
 	//include(implementation("net.hypixel:mod-api:${project.hypixel_mod_api_version}"))
 	include(implementation("net.azureaaron:hm-api:${project.hm_api_version}"))

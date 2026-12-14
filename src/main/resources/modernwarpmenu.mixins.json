@@ -3,6 +3,7 @@
   "package": "com.github.yukkuritaku.modernwarpmenu.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "compat.rrv.OverlayManagerMixin"
   ],
   "client": [
     "KeyboardHandlerMixin",
