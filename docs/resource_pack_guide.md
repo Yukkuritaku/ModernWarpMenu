@@ -20,6 +20,8 @@ my_pack/
 └── assets/modernwarpmenu/
     ├── layouts/
     │   ├── layout.json       (overworld warp menu)
+    │   ├── layout_219.json   (overworld on 21:9 screens)
+    │   ├── layout_329.json   (overworld on 32:9 screens)
     │   └── rift_layout.json  (rift warp menu)
     └── textures/gui/islands/
         └── hub.png, ...
@@ -43,7 +45,8 @@ The easiest way to start is to copy an existing layout and edit it:
 
 - [Default layout](../src/main/generated/assets/modernwarpmenu/layouts/layout.json)
 - [Default rift layout](../src/main/generated/assets/modernwarpmenu/layouts/rift_layout.json)
-- [Built-in 21:9 pack](../src/main/resources/resourcepacks/ultra_wide_layout_219)
+- [21:9 layout](../src/main/resources/assets/modernwarpmenu/layouts/layout_219.json)
+- [32:9 layout](../src/main/resources/assets/modernwarpmenu/layouts/layout_329.json)
 
 Press F3 + T in game to reload your changes. If a layout has a mistake or a missing required field, it fails to load and the error is written to the game log.
 
@@ -136,7 +139,7 @@ Every field is required unless it is marked optional.
 - Decimals such as `14.31` are allowed.
 - `width_percentage` is the width as a part of the screen width, so `0.25` is a quarter of the screen. The height is worked out from the texture's `width` and `height`.
 
-Because sizes follow the screen width, a layout made for 16:9 will not fit a wider screen well. Make a separate pack for each aspect ratio, like the built-in 21:9 and 32:9 packs.
+Because sizes follow the screen width, a layout made for 16:9 will not fit a wider screen well. The mod picks `layout.json`, `layout_219.json` or `layout_329.json` from the shape of the game window. If your pack only has `layout.json`, it is used on every screen.
 
 ## Draw order
 

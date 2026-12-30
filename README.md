@@ -17,7 +17,7 @@ Supported version: [1.21.5](https://github.com/Yukkuritaku/ModernWarpMenu/tree/1
   - This means can't be use Fancy warp menu resource packs 
   - Diff previews are [here](docs/fwm_to_mwm_migration_guide.md)
   - How to make a resource pack can be found [here](docs/resource_pack_guide.md)
-    - The built-in [21:9 pack](src/main/resources/resourcepacks/ultra_wide_layout_219) can be used as an example
+    - The built-in [21:9 layout](src/main/resources/assets/modernwarpmenu/layouts/layout_219.json) can be used as an example
 
 ## Screenshots
 
