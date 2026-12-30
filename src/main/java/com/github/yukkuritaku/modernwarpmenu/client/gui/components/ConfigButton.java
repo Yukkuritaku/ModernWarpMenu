@@ -21,12 +21,12 @@ public class ConfigButton extends ScaleTransitionButton{
     /** This button uses its own grid instead of the grid of the GuiScreen it belongs to since it's also attached to vanilla screens, which don't have grids */
     public final ScaledGrid scaledGrid;
     // Far right edge
-    public final int gridX;
+    public final float gridX;
     // Bottom edge
-    public final int gridY;
+    public final float gridY;
 
     public ConfigButton(Layout layout, Window window, OnPress onPress, CreateNarration createNarration) {
-        super(layout.configButton().gridX, layout.configButton().gridY,
+        super((int) layout.configButton().gridX, (int) layout.configButton().gridY,
                 // width, height is not initialized
                 layout.configButton().getWidth(), layout.configButton().getHeight(),
                 Component.translatable("modernwarpmenu.gui.buttons.config").withStyle(ChatFormatting.GREEN),

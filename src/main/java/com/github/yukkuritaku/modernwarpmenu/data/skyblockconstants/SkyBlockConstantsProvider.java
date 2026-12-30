@@ -73,6 +73,7 @@ public class SkyBlockConstantsProvider implements DataProvider {
                                 Map.of("Unknown destination! Check the Fast Travel menu to view options!", "modernwarpmenu.errors.unknownDestination",
                                         "You haven't unlocked this fast travel destination!", "modernwarpmenu.errors.notUnlocked",
                                         "Couldn't warp you! Try again later. (NO_DESTINATION_FOUND)", "modernwarpmenu.errors.noDestination",
+                                        "Couldn't warp you! Try again later. (PLAYER_TRANSFER_COOLDOWN)", "modernwarpmenu.errors.transferCooldown",
                                         "You need to have visited this island at least once before fast traveling to it!", "modernwarpmenu.errors.notVisited",
                                         "Jerry's Workshop is only available during the Winter!", "modernwarpmenu.errors.notOpenYet")),
                         List.of(new WarpCommandVariant("warp", WarpCommandVariant.WarpCommandType.ALIAS),

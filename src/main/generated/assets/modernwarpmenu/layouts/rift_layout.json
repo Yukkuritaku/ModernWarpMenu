@@ -1,8 +1,8 @@
 {
   "type": "rift",
   "config_button": {
-    "grid_x": 60,
-    "grid_y": 31,
+    "grid_x": 60.0,
+    "grid_y": 31.0,
     "texture": {
       "height": 512,
       "location": "modernwarpmenu:icon.png",
@@ -11,8 +11,8 @@
     "width_percentage": 0.05
   },
   "island_browser_button": {
-    "grid_x": 60,
-    "grid_y": 26,
+    "grid_x": 60.0,
+    "grid_y": 26.0,
     "texture": {
       "height": 16,
       "location": "minecraft:textures/item/blaze_powder.png",
@@ -22,8 +22,8 @@
   },
   "island_list": [
     {
-      "grid_x": 21,
-      "grid_y": 6,
+      "grid_x": 21.0,
+      "grid_y": 6.0,
       "hover_effect_texture": {
         "height": 1051,
         "location": "modernwarpmenu:textures/gui/islands/rift.png",
@@ -38,44 +38,44 @@
       "warp_list": [
         {
           "display_name": "Wizard Tower",
-          "grid_x": 18,
-          "grid_y": 25,
+          "grid_x": 18.0,
+          "grid_y": 25.0,
           "slot_index": 10
         },
         {
           "display_name": "Lagoon Hut",
-          "grid_x": 8,
-          "grid_y": 23,
+          "grid_x": 8.0,
+          "grid_y": 23.0,
           "slot_index": 11
         },
         {
           "display_name": "Dreadfarm",
-          "grid_x": 18,
-          "grid_y": 11,
+          "grid_x": 18.0,
+          "grid_y": 11.0,
           "slot_index": 12
         },
         {
           "display_name": "Plaza",
-          "grid_x": 22,
-          "grid_y": 19,
+          "grid_x": 22.0,
+          "grid_y": 19.0,
           "slot_index": 13
         },
         {
           "display_name": "Colosseum",
-          "grid_x": 11,
-          "grid_y": 18,
+          "grid_x": 11.0,
+          "grid_y": 18.0,
           "slot_index": 14
         },
         {
           "display_name": "Stillgore Château",
-          "grid_x": 31,
-          "grid_y": 28,
+          "grid_x": 31.0,
+          "grid_y": 28.0,
           "slot_index": 15
         },
         {
           "display_name": "Mountaintop",
-          "grid_x": 24,
-          "grid_y": 23,
+          "grid_x": 24.0,
+          "grid_y": 23.0,
           "slot_index": 16
         }
       ],
@@ -84,8 +84,8 @@
     }
   ],
   "regular_warp_menu_button": {
-    "grid_x": 60,
-    "grid_y": 29,
+    "grid_x": 60.0,
+    "grid_y": 29.0,
     "texture": {
       "height": 64,
       "location": "modernwarpmenu:textures/gui/regular_warp_menu.png",

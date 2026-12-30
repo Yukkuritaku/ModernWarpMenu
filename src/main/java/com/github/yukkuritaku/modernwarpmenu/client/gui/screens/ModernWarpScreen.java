@@ -272,6 +272,8 @@ public class ModernWarpScreen extends CustomContainerScreen {
                 this.window.getGuiScaledWidth(),
                 this.window.getGuiScaledHeight(),
                 Island.GRID_UNIT_HEIGHT_FACTOR, Island.GRID_UNIT_WIDTH_FACTOR, false);
+        // The warp icon is static, so it would otherwise be the one of the last layout loaded
+        Warp.setWarpIcon(this.layout.warpIcon());
         Warp.initDefaults(this.window);
         this.configButton = new ConfigButton(layout, this.window, button -> {
             if (SettingsManager.get().general.warpMenuEnabled) {

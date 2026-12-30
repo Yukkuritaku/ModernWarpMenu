@@ -1,0 +1,678 @@
+{
+  "type": "overworld",
+  "config_button": {
+    "grid_x": 62.8,
+    "grid_y": 34.0,
+    "texture": {
+      "height": 512,
+      "location": "modernwarpmenu:icon.png",
+      "width": 512
+    },
+    "width_percentage": 0.0158
+  },
+  "island_browser_button": {
+    "grid_x": 61.5,
+    "grid_y": 34.0,
+    "texture": {
+      "height": 16,
+      "location": "minecraft:textures/item/blaze_powder.png",
+      "width": 16
+    },
+    "width_percentage": 0.0158
+  },
+  "island_list": [
+    {
+      "grid_x": 20.62,
+      "grid_y": 0.63,
+      "hover_effect_texture": {
+        "height": 656,
+        "location": "modernwarpmenu:textures/gui/islands/crimson_isle.png",
+        "width": 926
+      },
+      "name": "Crimson Isle",
+      "texture": {
+        "height": 656,
+        "location": "modernwarpmenu:textures/gui/islands/crimson_isle.png",
+        "width": 926
+      },
+      "warp_list": [
+        {
+          "command_name": "isle",
+          "display_name": "Spawn",
+          "grid_x": 4.0,
+          "grid_y": 30.0
+        },
+        {
+          "command_name": "skull",
+          "display_name": "Skull",
+          "grid_x": 22.0,
+          "grid_y": 8.0
+        },
+        {
+          "command_name": "smold",
+          "display_name": "Tomb",
+          "grid_x": 27.0,
+          "grid_y": 14.0
+        },
+        {
+          "command_name": "wasteland",
+          "display_name": "Wasteland",
+          "grid_x": 12.0,
+          "grid_y": 12.0,
+          "tags": [
+            "bingo"
+          ]
+        },
+        {
+          "command_name": "dragontail",
+          "display_name": "Dragontail",
+          "grid_x": 11.0,
+          "grid_y": 2.0,
+          "tags": [
+            "bingo"
+          ]
+        },
+        {
+          "command_name": "scarleton",
+          "display_name": "Scarleton",
+          "grid_x": 21.0,
+          "grid_y": 24.0,
+          "tags": [
+            "bingo"
+          ]
+        }
+      ],
+      "width_percentage": 0.1479,
+      "z_level": 2
+    },
+    {
+      "grid_x": 10.2,
+      "grid_y": 26.06,
+      "hover_effect_texture": {
+        "height": 602,
+        "location": "modernwarpmenu:textures/gui/islands/jerrys_workshop.png",
+        "width": 890
+      },
+      "name": "Jerry's Workshop",
+      "texture": {
+        "height": 602,
+        "location": "modernwarpmenu:textures/gui/islands/jerrys_workshop.png",
+        "width": 890
+      },
+      "warp_list": [
+        {
+          "command_name": "jerry",
+          "display_name": "Jerry",
+          "grid_x": 22.0,
+          "grid_y": 16.0,
+          "tags": [
+            "jerry"
+          ]
+        }
+      ],
+      "width_percentage": 0.0742,
+      "z_level": 2
+    },
+    {
+      "grid_x": 14.67,
+      "grid_y": 18.11,
+      "hover_effect_texture": {
+        "height": 871,
+        "location": "modernwarpmenu:textures/gui/islands/galatea.png",
+        "width": 1129
+      },
+      "name": "Galatea",
+      "texture": {
+        "height": 871,
+        "location": "modernwarpmenu:textures/gui/islands/galatea.png",
+        "width": 1129
+      },
+      "warp_list": [
+        {
+          "command_name": "galatea",
+          "display_name": "Spawn",
+          "grid_x": 8.0,
+          "grid_y": 22.0
+        },
+        {
+          "command_name": "murkwater",
+          "display_name": "Murkwater",
+          "grid_x": 20.0,
+          "grid_y": 7.5
+        },
+        {
+          "command_name": "restless",
+          "display_name": "Restless",
+          "grid_x": 30.0,
+          "grid_y": 22.5
+        }
+      ],
+      "width_percentage": 0.087,
+      "z_level": 0
+    },
+    {
+      "grid_x": 20.72,
+      "grid_y": 14.51,
+      "hover_effect_texture": {
+        "height": 1068,
+        "location": "modernwarpmenu:textures/gui/islands/spiders_den.png",
+        "width": 1502
+      },
+      "name": "Spider's Den",
+      "texture": {
+        "height": 1068,
+        "location": "modernwarpmenu:textures/gui/islands/spiders_den.png",
+        "width": 1502
+      },
+      "warp_list": [
+        {
+          "command_name": "spider",
+          "display_name": "Spawn",
+          "grid_x": 23.0,
+          "grid_y": 23.0
+        },
+        {
+          "command_name": "top",
+          "display_name": "Top",
+          "grid_x": 31.0,
+          "grid_y": 3.5
+        },
+        {
+          "command_name": "arachne",
+          "display_name": "Arachne",
+          "grid_x": 6.0,
+          "grid_y": 16.0
+        }
+      ],
+      "width_percentage": 0.0841,
+      "z_level": 1
+    },
+    {
+      "grid_x": 9.22,
+      "grid_y": 13.96,
+      "hover_effect_texture": {
+        "height": 616,
+        "location": "modernwarpmenu:textures/gui/islands/canyon.png",
+        "width": 756
+      },
+      "name": "Torrhus Canyon",
+      "texture": {
+        "height": 616,
+        "location": "modernwarpmenu:textures/gui/islands/canyon.png",
+        "width": 756
+      },
+      "warp_list": [
+        {
+          "command_name": "torrhus",
+          "display_name": "Spawn",
+          "grid_x": 13.0,
+          "grid_y": 26.5
+        },
+        {
+          "command_name": "springs",
+          "display_name": "Springs",
+          "grid_x": 25.5,
+          "grid_y": 6.5
+        },
+        {
+          "command_name": "safari",
+          "display_name": "Critter Safari",
+          "grid_x": 12.0,
+          "grid_y": 12.5
+        }
+      ],
+      "width_percentage": 0.0893,
+      "z_level": 0
+    },
+    {
+      "grid_x": 9.93,
+      "grid_y": 0.0,
+      "hover_effect_texture": {
+        "height": 1320,
+        "location": "modernwarpmenu:textures/gui/islands/end.png",
+        "width": 1400
+      },
+      "name": "The End",
+      "texture": {
+        "height": 1320,
+        "location": "modernwarpmenu:textures/gui/islands/end.png",
+        "width": 1400
+      },
+      "warp_list": [
+        {
+          "command_name": "end",
+          "display_name": "Spawn",
+          "grid_x": 27.0,
+          "grid_y": 19.0
+        },
+        {
+          "command_name": "drag",
+          "display_name": "Nest",
+          "grid_x": 13.0,
+          "grid_y": 29.0
+        },
+        {
+          "command_name": "void",
+          "display_name": "Void",
+          "grid_x": 23.0,
+          "grid_y": 29.0
+        }
+      ],
+      "width_percentage": 0.1044,
+      "z_level": 2
+    },
+    {
+      "grid_x": 39.6,
+      "grid_y": 0.65,
+      "hover_effect_texture": {
+        "height": 1346,
+        "location": "modernwarpmenu:textures/gui/islands/crystal_hollows.png",
+        "width": 1249
+      },
+      "name": "Crystal Hollows",
+      "texture": {
+        "height": 1346,
+        "location": "modernwarpmenu:textures/gui/islands/crystal_hollows.png",
+        "width": 1249
+      },
+      "warp_list": [
+        {
+          "command_name": "ch",
+          "display_name": "Entrance",
+          "grid_x": 17.4,
+          "grid_y": 24.0
+        },
+        {
+          "command_name": "nucleus",
+          "display_name": "Nucleus",
+          "grid_x": 16.82,
+          "grid_y": 9.24
+        }
+      ],
+      "width_percentage": 0.0655,
+      "z_level": 1
+    },
+    {
+      "grid_x": 29.67,
+      "grid_y": 10.43,
+      "hover_effect_texture": {
+        "height": 1109,
+        "location": "modernwarpmenu:textures/gui/islands/golemforge.png",
+        "width": 1559
+      },
+      "name": "Golemforge",
+      "texture": {
+        "height": 1109,
+        "location": "modernwarpmenu:textures/gui/islands/golemforge.png",
+        "width": 1559
+      },
+      "warp_list": [
+        {
+          "command_name": "gold",
+          "display_name": "Spawn",
+          "grid_x": 11.0,
+          "grid_y": 25.0
+        }
+      ],
+      "width_percentage": 0.0835,
+      "z_level": 1
+    },
+    {
+      "grid_x": 32.8,
+      "grid_y": 0.64,
+      "hover_effect_texture": {
+        "height": 1531,
+        "location": "modernwarpmenu:textures/gui/islands/deep_caverns.png",
+        "width": 1217
+      },
+      "name": "Deep Caverns",
+      "texture": {
+        "height": 1531,
+        "location": "modernwarpmenu:textures/gui/islands/deep_caverns.png",
+        "width": 1217
+      },
+      "warp_list": [
+        {
+          "command_name": "deep",
+          "display_name": "Spawn",
+          "grid_x": 4.0,
+          "grid_y": 16.0
+        },
+        {
+          "command_name": "dwarves",
+          "display_name": "Dwarven\nMines",
+          "grid_x": 30.5,
+          "grid_y": 11.0
+        },
+        {
+          "command_name": "forge",
+          "display_name": "Forge",
+          "grid_x": 17.0,
+          "grid_y": 2.0
+        },
+        {
+          "command_name": "basecamp",
+          "display_name": "Base Camp",
+          "grid_x": 17.0,
+          "grid_y": 26.0
+        }
+      ],
+      "width_percentage": 0.069,
+      "z_level": 2
+    },
+    {
+      "grid_x": 27.23,
+      "grid_y": 19.49,
+      "hover_effect_texture": {
+        "height": 961,
+        "location": "modernwarpmenu:textures/gui/islands/hub.png",
+        "width": 1504
+      },
+      "name": "Hub",
+      "texture": {
+        "height": 961,
+        "location": "modernwarpmenu:textures/gui/islands/hub.png",
+        "width": 1504
+      },
+      "warp_list": [
+        {
+          "command_name": "hub",
+          "display_name": "Spawn",
+          "grid_x": 16.5,
+          "grid_y": 10.5
+        },
+        {
+          "command_name": "museum",
+          "display_name": "Museum",
+          "grid_x": 18.0,
+          "grid_y": 22.0
+        },
+        {
+          "command_name": "crypts",
+          "display_name": "Crypts",
+          "grid_x": 3.0,
+          "grid_y": 11.0
+        },
+        {
+          "command_name": "wizard",
+          "display_name": "Wizard",
+          "grid_x": 27.0,
+          "grid_y": 10.5
+        },
+        {
+          "command_name": "da",
+          "display_name": "Sirius (DA)",
+          "grid_x": 33.5,
+          "grid_y": 15.5
+        },
+        {
+          "command_name": "castle",
+          "display_name": "Ruins",
+          "grid_x": 8.0,
+          "grid_y": 24.0
+        }
+      ],
+      "width_percentage": 0.1554,
+      "z_level": 0
+    },
+    {
+      "grid_x": 40.53,
+      "grid_y": 25.07,
+      "hover_effect_texture": {
+        "height": 488,
+        "location": "modernwarpmenu:textures/gui/islands/private_island.png",
+        "width": 414
+      },
+      "name": "Home",
+      "texture": {
+        "height": 488,
+        "location": "modernwarpmenu:textures/gui/islands/private_island.png",
+        "width": 414
+      },
+      "warp_list": [
+        {
+          "command_name": "home",
+          "display_name": "Spawn",
+          "grid_x": 3.0,
+          "grid_y": 3.0
+        }
+      ],
+      "width_percentage": 0.0336,
+      "z_level": 1
+    },
+    {
+      "grid_x": 45.19,
+      "grid_y": 25.53,
+      "hover_effect_texture": {
+        "height": 569,
+        "location": "modernwarpmenu:textures/gui/islands/garden.png",
+        "width": 941
+      },
+      "name": "Garden",
+      "texture": {
+        "height": 569,
+        "location": "modernwarpmenu:textures/gui/islands/garden.png",
+        "width": 941
+      },
+      "warp_list": [
+        {
+          "command_name": "garden",
+          "display_name": "Spawn",
+          "grid_x": 10.0,
+          "grid_y": 8.0
+        }
+      ],
+      "width_percentage": 0.0597,
+      "z_level": 2
+    },
+    {
+      "grid_x": 39.57,
+      "grid_y": 11.87,
+      "hover_effect_texture": {
+        "height": 1466,
+        "location": "modernwarpmenu:textures/gui/islands/barn.png",
+        "width": 1424
+      },
+      "name": "The Barn",
+      "texture": {
+        "height": 1466,
+        "location": "modernwarpmenu:textures/gui/islands/barn.png",
+        "width": 1424
+      },
+      "warp_list": [
+        {
+          "command_name": "barn",
+          "display_name": "Spawn",
+          "grid_x": 1.0,
+          "grid_y": 19.0
+        }
+      ],
+      "width_percentage": 0.0586,
+      "z_level": 1
+    },
+    {
+      "grid_x": 47.1,
+      "grid_y": 11.97,
+      "hover_effect_texture": {
+        "height": 1116,
+        "location": "modernwarpmenu:textures/gui/islands/mushroom_desert.png",
+        "width": 1523
+      },
+      "name": "Mushroom Desert",
+      "texture": {
+        "height": 1116,
+        "location": "modernwarpmenu:textures/gui/islands/mushroom_desert.png",
+        "width": 1523
+      },
+      "warp_list": [
+        {
+          "command_name": "desert",
+          "display_name": "Spawn",
+          "grid_x": 14.0,
+          "grid_y": 25.0
+        },
+        {
+          "command_name": "trapper",
+          "display_name": "Trapper",
+          "grid_x": 8.0,
+          "grid_y": 4.5
+        },
+        {
+          "command_name": "glowing",
+          "display_name": "Mushroom Cave",
+          "grid_x": 25.0,
+          "grid_y": 11.0
+        }
+      ],
+      "width_percentage": 0.0969,
+      "z_level": 2
+    },
+    {
+      "grid_x": 19.6,
+      "grid_y": 24.89,
+      "hover_effect_texture": {
+        "height": 1028,
+        "location": "modernwarpmenu:textures/gui/islands/park.png",
+        "width": 1371
+      },
+      "name": "The Park",
+      "texture": {
+        "height": 1028,
+        "location": "modernwarpmenu:textures/gui/islands/park.png",
+        "width": 1371
+      },
+      "warp_list": [
+        {
+          "command_name": "park",
+          "display_name": "Spawn",
+          "grid_x": 34.5,
+          "grid_y": 27.0
+        },
+        {
+          "command_name": "howl",
+          "display_name": "Howling",
+          "grid_x": 30.0,
+          "grid_y": 13.0
+        },
+        {
+          "command_name": "jungle",
+          "display_name": "Jungle",
+          "grid_x": 13.5,
+          "grid_y": 8.0
+        },
+        {
+          "command_name": "soul",
+          "display_name": "Soul",
+          "grid_x": 2.0,
+          "grid_y": 14.5
+        },
+        {
+          "command_name": "spirit",
+          "display_name": "Spirit",
+          "grid_x": 22.0,
+          "grid_y": 0.5
+        }
+      ],
+      "width_percentage": 0.0882,
+      "z_level": 0
+    },
+    {
+      "grid_x": 51.44,
+      "grid_y": 0.24,
+      "hover_effect_texture": {
+        "height": 1000,
+        "location": "modernwarpmenu:textures/gui/islands/lotus.png",
+        "width": 1000
+      },
+      "name": "Lotus",
+      "texture": {
+        "height": 1000,
+        "location": "modernwarpmenu:textures/gui/islands/lotus.png",
+        "width": 1000
+      },
+      "warp_list": [
+        {
+          "command_name": "lotus",
+          "display_name": "Spawn",
+          "grid_x": 7.0,
+          "grid_y": 33.0
+        }
+      ],
+      "width_percentage": 0.0702,
+      "z_level": 0
+    },
+    {
+      "grid_x": 46.05,
+      "grid_y": 1.8,
+      "hover_effect_texture": {
+        "height": 875,
+        "location": "modernwarpmenu:textures/gui/islands/bayou.png",
+        "width": 951
+      },
+      "name": "Bayou",
+      "texture": {
+        "height": 875,
+        "location": "modernwarpmenu:textures/gui/islands/bayou.png",
+        "width": 951
+      },
+      "warp_list": [
+        {
+          "command_name": "bayou",
+          "display_name": "Spawn",
+          "grid_x": 5.0,
+          "grid_y": 3.0
+        }
+      ],
+      "width_percentage": 0.0621,
+      "z_level": 0
+    },
+    {
+      "grid_x": 51.67,
+      "grid_y": 24.52,
+      "hover_effect_texture": {
+        "height": 512,
+        "location": "modernwarpmenu:textures/gui/islands/dungeon_hub.png",
+        "width": 256
+      },
+      "name": "Dungeon Hub",
+      "texture": {
+        "height": 512,
+        "location": "modernwarpmenu:textures/gui/islands/dungeon_hub.png",
+        "width": 256
+      },
+      "warp_list": [
+        {
+          "command_name": "dungeons",
+          "display_name": "Spawn",
+          "grid_x": 6.0,
+          "grid_y": 15.0
+        }
+      ],
+      "width_percentage": 0.0226,
+      "z_level": 2
+    }
+  ],
+  "regular_warp_menu_button": {
+    "grid_x": 60.2,
+    "grid_y": 34.6,
+    "texture": {
+      "height": 64,
+      "location": "modernwarpmenu:textures/gui/regular_warp_menu.png",
+      "width": 128
+    },
+    "width_percentage": 0.0158
+  },
+  "warp_icon": {
+    "hover_effect_texture": {
+      "height": 256,
+      "location": "modernwarpmenu:textures/gui/portal.png",
+      "width": 207
+    },
+    "texture": {
+      "height": 256,
+      "location": "modernwarpmenu:textures/gui/portal.png",
+      "width": 207
+    },
+    "width_percentage": 0.0112
+  }
+}

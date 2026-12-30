@@ -15,8 +15,8 @@ public class Button {
             instance.group(
                     LayoutTexture.CODEC.fieldOf("texture").forGetter(button -> button.texture),
 
-                    ExtraCodecs.NON_NEGATIVE_INT.fieldOf("grid_x").forGetter(button -> button.gridX),
-                    ExtraCodecs.NON_NEGATIVE_INT.fieldOf("grid_y").forGetter(button -> button.gridY),
+                    ExtraCodecs.NON_NEGATIVE_FLOAT.fieldOf("grid_x").forGetter(button -> button.gridX),
+                    ExtraCodecs.NON_NEGATIVE_FLOAT.fieldOf("grid_y").forGetter(button -> button.gridY),
                     ExtraCodecs.NON_NEGATIVE_FLOAT.fieldOf("width_percentage").forGetter(button -> button.widthPercentage)
                     ).apply(instance, Button::new)
     ).validate(Button::validate);
@@ -25,8 +25,8 @@ public class Button {
 
 
     public final LayoutTexture texture;
-    public final int gridX;
-    public final int gridY;
+    public final float gridX;
+    public final float gridY;
     /** Width to render the button texture at as a percentage of the screen width. Texture height is set automatically. */
     public final float widthPercentage;
     /** Width of the button in pixels */
@@ -34,7 +34,7 @@ public class Button {
     /** Height of the button in pixels */
     private transient int height;
 
-    Button(LayoutTexture texture, int gridX, int gridY, float widthPercentage){
+    Button(LayoutTexture texture, float gridX, float gridY, float widthPercentage){
         this.texture = texture;
         this.gridX = gridX;
         this.gridY = gridY;

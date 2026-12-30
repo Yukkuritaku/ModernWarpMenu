@@ -26,7 +26,7 @@ public class IslandButton extends ScaleTransitionButton{
                         Island island,
                         OnPress onPress,
                         CreateNarration createNarration) {
-        super(island.gridX, island.gridY,
+        super((int) island.gridX, (int) island.gridY,
 
                 // width, height is not initialized
                 island.getWidth(), island.getHeight(),

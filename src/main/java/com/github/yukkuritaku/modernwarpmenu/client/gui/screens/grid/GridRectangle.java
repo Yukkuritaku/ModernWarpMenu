@@ -25,8 +25,8 @@ package com.github.yukkuritaku.modernwarpmenu.client.gui.screens.grid;
 
 public class GridRectangle {
     protected transient final ScaledGrid scaledGrid;
-    protected int gridX;
-    protected int gridY;
+    protected float gridX;
+    protected float gridY;
     /** x position in pixels of the left edge */
     protected float xPosition;
     /** y position in pixels of the top edge */
@@ -44,7 +44,7 @@ public class GridRectangle {
     /** If {@code true}, shift the position so the rectangle looks like it's being expanded from the centre instead of the top left when scaled. If {@code false}, leave position as is. This works only when {@code scalePosition} is {@code false}. */
     protected boolean centerPositionWhenScaled;
 
-    public GridRectangle(ScaledGrid scaledGrid, int gridX, int gridY, float width, float height, boolean scalePosition, boolean centerPositionWhenScaled) {
+    public GridRectangle(ScaledGrid scaledGrid, float gridX, float gridY, float width, float height, boolean scalePosition, boolean centerPositionWhenScaled) {
         this.scaledGrid = scaledGrid;
         this.gridX = gridX;
         this.gridY = gridY;

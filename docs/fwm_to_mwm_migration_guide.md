@@ -1,5 +1,7 @@
 # Resource pack migration from FWM
 
+This only covers what changed from Fancy Warp Menu. For everything else, see the [resource pack guide](resource_pack_guide.md).
+
 - [Added and changed fields](#added-and-changed-fields)
 - [Json keys are now changed to lower cases (snake_cases)](#json-keys-are-now-changed-to-lower-cases-snake_cases)
 - [Json format](#json-format)
@@ -152,6 +154,26 @@ config_button and regular_warp_menu_button are now requires [texture](#texture).
 }
 ```
 
+#### island_browser_button
+
+This button is new and required in every layout. It has the same fields as `config_button`.
+
+```json5
+{
+  // ...
+  "island_browser_button": {
+    "grid_x": 59.5,
+    "grid_y": 34,
+    "texture": {
+      "width": 16,
+      "height": 16,
+      "location": "minecraft:textures/item/blaze_powder.png"
+    },
+    "width_percentage": 0.03
+  }
+}
+```
+
 #### warp_icon changes
 warp_icon are now requires [texture](#texture) and [hover_effect_texture](#hover_effect_texture).
 
@@ -207,79 +229,9 @@ warp_icon are now requires [texture](#texture) and [hover_effect_texture](#hover
     - `gridX` -> `grid_x`
     - `gridY` -> `grid_y`
     - `widthPercentage` -> `width_percentage`
+- `island_browser_button` is new and has to be added (see [here](#island_browser_button))
 
 
 ## Json format
 
----
-
-<details><summary>Layout</summary>
-
-```json5
-{
-  "type": "overworld", // required. "overworld" or "rift"
-  "background": "background texture location", // optional. can be empty
-  "island_list": [ // required. this for rendering the island, warp point.
-    // an example for island, this for dungeon hub
-    {
-      "name": "Dungeon Hub", // required. island name
-      "texture": { // required. texture for island
-        "width": 256, // required. texture width
-        "height": 512, // required. texture height
-        "location": "modernwarpmenu:textures/gui/islands/dungeon_hub.png" // required. texture location
-      },
-      "hover_effect_texture": { // required. texture for island when mouse hovered
-        "width": 256, // required. texture width
-        "height": 512, // required. texture height
-        "location": "modernwarpmenu:textures/gui/islands/dungeon_hub.png" // required. texture location
-      },
-      "grid_x": 4, // required. grid x position for warp screen
-      "grid_y": 26,// required. grid y position for warp screen
-      "z_level": 2, // required. rendering z position for fix z fighting
-      "width_percentage": 0.03, // required. scale for this island
-      "warp_list": [ // required. warp point for this island
-        {
-          "command_name": "dungeons", // required. command for when pressed this warp point (/warp dungeons)
-          "display_name": "Spawn", // required. Display name for this warp point
-          "grid_x": 6, // required. grid x position for this island
-          "grid_y": 15 // required. grid y position for this island
-        }
-      ]
-    }
-  ],
-  "config_button": { // required. a settings for config button in warp menu
-    "grid_x": 60, // required. grid x position for warp screen
-    "grid_y": 31, // required. grid y position for warp screen
-    "texture": { // required. texture for config button
-      "width": 512, // required. texture width
-      "height": 512, // required. texture height
-      "location": "modernwarpmenu:icon.png" // required. texture location
-    },
-    "width_percentage": 0.05 // required. scale for config button
-  },
-  "regular_warp_menu_button": { // required. a settings for regular warp menu button in warp menu
-    "grid_x": 60, // required. grid x position for warp screen
-    "grid_y": 29, // required. grid y position for warp screen
-    "texture": { // required. texture for regular warp menu button
-      "width": 128, // required. texture width
-      "height": 64, // required. texture height
-      "location": "modernwarpmenu:textures/gui/regular_warp_menu.png" // required. texture location
-    },
-    "width_percentage": 0.05 // required. scale for config button
-  },
-  "warp_icon": { // required. a settings warp icon
-    "texture": { // required. texture for warp icon
-      "width": 207, // required. texture width
-      "height": 256, // required. texture height
-      "location": "modernwarpmenu:textures/gui/portal.png" // required. texture location
-    },
-    "hover_effect_texture": { // required. texture for warp icon when mouse hovered
-      "width": 207, // required. texture width
-      "height": 256, // required. texture height
-      "location": "modernwarpmenu:textures/gui/portal.png" // required. texture location
-    },
-    "width_percentage": 0.02 // required. scale for config button
-  }
-}
-```
-</details>
+The full layout format is in the [resource pack guide](resource_pack_guide.md#layout-format).
