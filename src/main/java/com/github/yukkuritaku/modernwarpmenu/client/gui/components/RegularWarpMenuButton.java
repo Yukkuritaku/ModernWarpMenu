@@ -20,16 +20,16 @@ public class RegularWarpMenuButton extends ScaleTransitionButton{
     private static final float HOVERED_SCALE = 1.2F;
     private static final long SCALE_TRANSITION_DURATION = 500;
     // Far right edge
-    public final int gridX;
+    public final float gridX;
     // Bottom edge
-    public final int gridY;
+    public final float gridY;
 
     public RegularWarpMenuButton(Layout layout,
                                  Window window,
                                  ScaledGrid grid,
                                  OnPress onPress,
                                  CreateNarration createNarration) {
-        super(layout.regularWarpMenuButton().gridX, layout.regularWarpMenuButton().gridY,
+        super((int) layout.regularWarpMenuButton().gridX, (int) layout.regularWarpMenuButton().gridY,
                 // width, height is not initialized
                 layout.regularWarpMenuButton().getWidth(), layout.regularWarpMenuButton().getHeight(),
                 Component.translatable("modernwarpmenu.gui.buttons.regularWarpMenu").withStyle(ChatFormatting.GREEN),

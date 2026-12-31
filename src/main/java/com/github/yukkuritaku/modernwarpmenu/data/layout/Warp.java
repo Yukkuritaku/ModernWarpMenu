@@ -12,29 +12,29 @@ import net.minecraft.util.StringUtil;
 import java.util.List;
 import java.util.regex.Pattern;
 
-public record Warp(int gridX,
-                   int gridY,
+public record Warp(float gridX,
+                   float gridY,
                    String displayName,
                    String commandName,
                    List<String> tags,
                    int slotIndex,
                    boolean hideButton) {
 
-    public Warp(int gridX,
-                int gridY,
+    public Warp(float gridX,
+                float gridY,
                 String displayName,
                 String commandName){
         this(gridX, gridY, displayName, commandName, List.of(), -1, false);
     }
-    public Warp(int gridX,
-                int gridY,
+    public Warp(float gridX,
+                float gridY,
                 String displayName,
                 String commandName,
                 List<String> tags){
         this(gridX, gridY, displayName, commandName, tags, -1, false);
     }
-    public Warp(int gridX,
-                int gridY,
+    public Warp(float gridX,
+                float gridY,
                 String displayName,
                 int slotIndex){
         this(gridX, gridY, displayName, "", List.of(), slotIndex, false);
@@ -43,8 +43,8 @@ public record Warp(int gridX,
 
     public static final MapCodec<Warp> CODEC = RecordCodecBuilder.<Warp>mapCodec(instance ->
             instance.group(
-                    ExtraCodecs.NON_NEGATIVE_INT.fieldOf("grid_x").forGetter(warp -> warp.gridX),
-                    ExtraCodecs.NON_NEGATIVE_INT.fieldOf("grid_y").forGetter(warp -> warp.gridY),
+                    ExtraCodecs.NON_NEGATIVE_FLOAT.fieldOf("grid_x").forGetter(warp -> warp.gridX),
+                    ExtraCodecs.NON_NEGATIVE_FLOAT.fieldOf("grid_y").forGetter(warp -> warp.gridY),
                     ExtraCodecs.NON_EMPTY_STRING.fieldOf("display_name").forGetter(warp -> warp.displayName),
                     Codec.STRING.optionalFieldOf("command_name", "").forGetter(warp -> warp.commandName),
                     Codec.STRING.listOf().optionalFieldOf("tags", List.of()).forGetter(warp -> warp.tags),

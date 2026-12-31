@@ -16,8 +16,8 @@ public class Island {
                             ExtraCodecs.NON_EMPTY_STRING.fieldOf("name").forGetter(island -> island.name),
                             LayoutTexture.CODEC.fieldOf("texture").forGetter(island -> island.texture),
                             LayoutTexture.CODEC.fieldOf("hover_effect_texture").forGetter(island -> island.hoverEffectTexture),
-                            ExtraCodecs.NON_NEGATIVE_INT.fieldOf("grid_x").forGetter(island -> island.gridX),
-                            ExtraCodecs.NON_NEGATIVE_INT.fieldOf("grid_y").forGetter(island -> island.gridY),
+                            ExtraCodecs.NON_NEGATIVE_FLOAT.fieldOf("grid_x").forGetter(island -> island.gridX),
+                            ExtraCodecs.NON_NEGATIVE_FLOAT.fieldOf("grid_y").forGetter(island -> island.gridY),
                             ExtraCodecs.NON_NEGATIVE_INT.fieldOf("z_level").forGetter(island -> island.zLevel),
                             ExtraCodecs.NON_NEGATIVE_FLOAT.fieldOf("width_percentage").forGetter(island -> island.widthPercentage),
                             Warp.CODEC.codec().listOf().fieldOf("warp_list").forGetter(island -> island.warpList),
@@ -37,8 +37,8 @@ public class Island {
     public final String name;
     public final LayoutTexture texture;
     public final LayoutTexture hoverEffectTexture;
-    public final int gridX;
-    public final int gridY;
+    public final float gridX;
+    public final float gridY;
     public final int zLevel;
     public final float widthPercentage;
     public final List<Warp> warpList;
@@ -49,8 +49,8 @@ public class Island {
 
     Island(String name,
            LayoutTexture texture,
-           int gridX,
-           int gridY,
+           float gridX,
+           float gridY,
            int zLevel,
            float widthPercentage,
            List<Warp> warpList) {
@@ -59,8 +59,8 @@ public class Island {
     Island(String name,
            LayoutTexture texture,
            LayoutTexture hoverEffectTexture,
-           int gridX,
-           int gridY,
+           float gridX,
+           float gridY,
            int zLevel,
            float widthPercentage,
            List<Warp> warpList,

@@ -268,10 +268,15 @@ public class ModernWarpScreen extends CustomContainerScreen {
     protected void init() {
         super.init();
         this.window = Minecraft.getInstance().getWindow();
+        // Also runs on resize, where another layout may fit better
+        this.layout = ModernWarpMenuState.getLayoutForMenu(this.warpMenu);
+        this.backgroundTextureLocation = this.layout.backgroundTexture();
         this.grid = new ScaledGrid(0, 0,
                 this.window.getGuiScaledWidth(),
                 this.window.getGuiScaledHeight(),
                 Island.GRID_UNIT_HEIGHT_FACTOR, Island.GRID_UNIT_WIDTH_FACTOR, false);
+        // The warp icon is static, so it would otherwise be the one of the last layout loaded
+        Warp.setWarpIcon(this.layout.warpIcon());
         Warp.initDefaults(this.window);
         this.configButton = new ConfigButton(layout, this.window, button -> {
             if (SettingsManager.get().general.warpMenuEnabled) {
@@ -516,10 +521,11 @@ public class ModernWarpScreen extends CustomContainerScreen {
             graphics.pose().translate(0, 0);
             // Draw screen resolution
             graphics.centeredText(Minecraft.getInstance().font,
-                    String.format("%d x %d (%d)",
+                    String.format("%d x %d (%d) %s",
                             this.window.getGuiScaledWidth(), this.window.getGuiScaledHeight(),
                             this.window.calculateScale(Minecraft.getInstance().options.guiScale().get(),
-                                    Minecraft.getInstance().isEnforceUnicode())),
+                                    Minecraft.getInstance().isEnforceUnicode()),
+                            ModernWarpMenuState.getLayoutName(this.layout)),
                     this.width / 2, this.height - 20, ARGB.color(255, 14737632));
             // Draw version number
             FabricLoader.getInstance().getModContainer(ModernWarpMenu.MOD_ID).ifPresent(modContainer -> {
@@ -571,7 +577,6 @@ public class ModernWarpScreen extends CustomContainerScreen {
             if (event.key() == InputConstants.KEY_R) {
                 if (event.hasShiftDown()) {
                     Minecraft.getInstance().reloadResourcePacks().thenAcceptAsync(v -> {
-                        this.layout = ModernWarpMenuState.getLayoutForMenu(this.warpMenu);
                         init();
                     }, this.screenExecutor);
                     return true;

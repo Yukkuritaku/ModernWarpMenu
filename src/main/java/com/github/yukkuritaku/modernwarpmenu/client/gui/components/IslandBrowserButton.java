@@ -20,13 +20,13 @@ public class IslandBrowserButton extends ScaleTransitionButton{
     private static final float HOVERED_SCALE = 1.2F;
     private static final long SCALE_TRANSITION_DURATION = 500;
     // Far right edge
-    public final int gridX;
+    public final float gridX;
     // Bottom edge
-    public final int gridY;
+    public final float gridY;
 
     public IslandBrowserButton(Layout layout, Window window, ScaledGrid grid, OnPress onPress, CreateNarration createNarration) {
         super(
-                layout.islandBrowserButton().gridX, layout.islandBrowserButton().gridY,
+                (int) layout.islandBrowserButton().gridX, (int) layout.islandBrowserButton().gridY,
                 layout.islandBrowserButton().getWidth(), layout.islandBrowserButton().getHeight(),
                 Component.literal("Island Browser").withStyle(ChatFormatting.GREEN), layout.islandBrowserButton().texture, null, onPress, createNarration);
         Button islandBrowserButton = layout.islandBrowserButton();

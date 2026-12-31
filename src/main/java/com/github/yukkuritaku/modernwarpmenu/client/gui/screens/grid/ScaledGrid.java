@@ -173,14 +173,14 @@ public class ScaledGrid {
     /**
      * Find the x-position in pixels of a given grid x-coordinate
      */
-    public float getActualX(int gridX) {
+    public float getActualX(float gridX) {
         return this.gridStartX + getOffsetX(gridX);
     }
 
     /**
      * Find the y-position in pixels of a given grid y-coordinate
      */
-    public float getActualY(int gridY) {
+    public float getActualY(float gridY) {
         return this.gridStartY + getOffsetY(gridY);
     }
 
@@ -194,7 +194,7 @@ public class ScaledGrid {
     /**
      * Get the offset of {@code gridY} from {@code gridStartY} in pixels
      */
-    public float getOffsetY(int gridY) {
+    public float getOffsetY(float gridY) {
         return this.gridUnitHeight * gridY;
     }
 

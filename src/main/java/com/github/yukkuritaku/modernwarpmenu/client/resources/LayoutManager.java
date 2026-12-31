@@ -30,6 +30,17 @@ public class LayoutManager extends SimplePreparableReloadListener<LayoutManager.
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     private static final Logger LOGGER = LogUtils.getLogger();
+    private static final Identifier LAYOUT = Identifier.fromNamespaceAndPath(ModernWarpMenu.MOD_ID, "layouts/layout.json");
+    private static final Identifier LAYOUT_219 = Identifier.fromNamespaceAndPath(ModernWarpMenu.MOD_ID, "layouts/layout_219.json");
+    private static final Identifier LAYOUT_329 = Identifier.fromNamespaceAndPath(ModernWarpMenu.MOD_ID, "layouts/layout_329.json");
+
+    private static boolean isWideLayout(Identifier location) {
+        return location.equals(LAYOUT_219) || location.equals(LAYOUT_329);
+    }
+
+    private static boolean isBuiltIn(Resource resource) {
+        return resource.sourcePackId().equals(ModernWarpMenu.MOD_ID);
+    }
 
     private static void loadLayout(Resource resource, Identifier layoutId, ImmutableMap.Builder<Identifier, Layout> builder) {
         try (Reader reader = resource.openAsReader()) {
@@ -58,8 +69,11 @@ public class LayoutManager extends SimplePreparableReloadListener<LayoutManager.
                         Identifier.getNamespace().equalsIgnoreCase(ModernWarpMenu.MOD_ID) &&
                                 Identifier.getPath().endsWith(".json"));
 
+        // A resource pack that only replaces layout.json is used on every screen, instead of the built-in wide layouts
+        boolean customLayout = resources.containsKey(LAYOUT) && !isBuiltIn(resources.get(LAYOUT));
         for (var entry : resources.entrySet()) {
             Identifier location = entry.getKey();
+            if (customLayout && isWideLayout(location) && isBuiltIn(entry.getValue())) continue;
             loadLayout(entry.getValue(), location, layoutBuilder);
         }
         return new LayoutList(layoutBuilder.build());
@@ -67,7 +81,9 @@ public class LayoutManager extends SimplePreparableReloadListener<LayoutManager.
 
     @Override
     protected void apply(LayoutList object, ResourceManager resourceManager, ProfilerFiller profiler) {
+        ModernWarpMenuState.setWideOverworldLayouts(object.layouts.get(LAYOUT_219), object.layouts.get(LAYOUT_329));
         for (var layoutEntry : object.layouts.entrySet()) {
+            if (isWideLayout(layoutEntry.getKey())) continue;
             WarpIcon icon = layoutEntry.getValue().warpIcon();
             Warp.setWarpIcon(icon);
             Layout layout = layoutEntry.getValue();

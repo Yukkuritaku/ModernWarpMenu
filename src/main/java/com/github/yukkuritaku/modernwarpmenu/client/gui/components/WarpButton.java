@@ -19,7 +19,7 @@ public class WarpButton extends ScaleTransitionButton{
 
     public WarpButton(IslandButton parent, Warp warp,
                       OnPress onPress, CreateNarration createNarration) {
-        super(warp.gridX(), warp.gridY(),
+        super((int) warp.gridX(), (int) warp.gridY(),
                 Warp.getWidth(), Warp.getHeight(),
                 Component.literal(warp.displayName()),
                 warp.getWarpTextureLocation(),
