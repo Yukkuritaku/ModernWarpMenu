@@ -77,11 +77,6 @@ public class SkyBlockConstantsManager implements PreparableReloadListener {
     }
 
     protected void apply(SkyBlockConstants object) {
-        // TODO commented out because sorting causes unsupported error because list is immutable, maybe fixable?
-        /*for (var list : object.menuMatchingMap().values()) {
-            LOGGER.info("List: {}", list);
-            list.sort(Comparator.comparing(ItemMatchCondition::inventorySlot));
-        }*/
         this.skyBlockConstants = object;
     }
 

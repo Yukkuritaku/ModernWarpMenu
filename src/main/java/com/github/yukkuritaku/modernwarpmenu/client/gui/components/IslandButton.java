@@ -61,7 +61,7 @@ public class IslandButton extends ScaleTransitionButton{
             this.setZLevel(9);
         }
         renderButtonTexture(graphics, this.backgroundTexture.location());
-        if (this.isHovered) {
+        if (this.isHoveredOrFocused()) {
             renderForegroundLayer(graphics, this.foregroundTexture.location());
         }
         if (SettingsManager.get().general.showIslandLabels) {

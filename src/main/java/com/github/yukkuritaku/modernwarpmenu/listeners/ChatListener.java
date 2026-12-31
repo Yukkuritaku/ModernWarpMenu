@@ -40,28 +40,6 @@ public class ChatListener {
                 }
             }
         });
-        //TODO port throwable copy
-
-        /*ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
-            if (screen instanceof ChatScreen) {
-                ScreenMouseEvents.allowMouseClick(screen).register((scr, mouseX, mouseY, button) -> {
-                    Style style = client.gui.getChat().getClickedComponentStyleAt(mouseX, mouseY);
-                    if (style != null){
-                        String insertion = style.getInsertion();
-                        if (insertion != null && insertion.equals(ChatUtils.COPY_TO_CLIPBOARD_TRANSLATION_KEY) && style.getClickEvent() != null
-                                && style.getClickEvent().action() == ClickEvent.Action.COPY_TO_CLIPBOARD){
-                            //String clickValue = style.getClickEvent().action();
-
-                            TextFieldHelper.setClipboardContents(client, clickValue);
-                            ChatUtils.sendMessageWithModNamePrefix(Component.translatable("modernwarpmenu.gui.buttons.copyToClipboard.copied")
-                                    .withStyle(ChatFormatting.GREEN));
-                            return false;
-                        }
-                    }
-                    return true;
-                });
-            }
-        });*/
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
             if (this.chatMessageSendDetected && client.gui.screen() instanceof ChatScreen && screen == null) {
                 this.chatMessageSendDetected = false;

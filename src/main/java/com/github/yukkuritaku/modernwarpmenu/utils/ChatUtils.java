@@ -94,9 +94,7 @@ public class ChatUtils {
         }
 
         Style plainStyle = Style.EMPTY.withColor(ChatFormatting.RESET);
-        // setInsertion gives the component a unique identifier for ca.tirelesstraveler.fancywarpmenu.listeners.ChatListener to look for
         Style copyThrowableStyle = Style.EMPTY.withColor(ChatFormatting.BLUE)
-                .withInsertion(messageTranslationKey)
                 .withClickEvent(new ClickEvent.CopyToClipboard(ExceptionUtils.getStackTrace(throwable)));
 
         Component component = createModNamePrefixComponent()

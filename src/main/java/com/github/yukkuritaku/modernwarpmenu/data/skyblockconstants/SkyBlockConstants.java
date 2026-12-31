@@ -35,13 +35,14 @@ public record SkyBlockConstants(Map<Menu, List<ItemMatchCondition>> menuMatching
     }
 
     /**
-     * Returns the inventory slot index of the last {@link ItemMatchCondition} for the given {@link Menu}.
+     * Returns the highest inventory slot index of the {@link ItemMatchCondition}s for the given {@link Menu}.
+     * The conditions can be listed in any order.
      *
      * @param menu the {@code Menu} to get the inventory slot index from
-     * @return the inventory slot index of the last {@code ItemMatchCondition} for the given {@code Menu}
+     * @return the highest inventory slot index of the {@code ItemMatchCondition}s for the given {@code Menu}
      */
     public int getLastMatchConditionInventorySlotIndex(Menu menu) {
         List<ItemMatchCondition> matchConditions = menuMatchingMap.get(menu);
-        return matchConditions.getLast().inventorySlot();
+        return matchConditions.stream().mapToInt(ItemMatchCondition::inventorySlot).max().orElseThrow();
     }
 }

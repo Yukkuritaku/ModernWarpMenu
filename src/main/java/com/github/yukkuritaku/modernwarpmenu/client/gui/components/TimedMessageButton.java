@@ -11,7 +11,7 @@ public class TimedMessageButton extends Button {
     private long timedMessageExpiryTime;
 
     public TimedMessageButton(int x, int y, Component message, OnPress onPress, CreateNarration createNarration) {
-        super(x, y, 0, 0, message, onPress, createNarration);
+        super(x, y, BIG_WIDTH, DEFAULT_HEIGHT, message, onPress, createNarration);
     }
 
 
@@ -23,14 +23,19 @@ public class TimedMessageButton extends Button {
      * @param time the time in milliseconds this label text should be shown for
      */
     public void setTimedMessage(Component message, int time) {
+        // Clicking again while the temporary text is shown must not make it the original one
+        if (this.timedMessageExpiryTime <= 0) {
+            this.originalMessage = this.getMessage();
+        }
         this.timedMessageExpiryTime = Util.getMillis() + time;
-        this.originalMessage = this.getMessage();
         this.setMessage(message);
     }
 
     @Override
     protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         this.checkTimedMessage();
+        this.extractDefaultSprite(graphics);
+        this.extractDefaultLabel(graphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));
     }
 
     private void checkTimedMessage() {

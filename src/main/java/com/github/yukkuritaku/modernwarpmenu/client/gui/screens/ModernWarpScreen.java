@@ -19,12 +19,15 @@ import com.mojang.logging.LogUtils;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.MultiLineTextWidget;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.font.TextFieldHelper;
+import net.minecraft.client.gui.navigation.FocusNavigationEvent;
+import net.minecraft.client.gui.navigation.ScreenDirection;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.input.KeyEvent;
@@ -47,7 +50,6 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-// TODO: Maybe selectable with keyboard?
 public class ModernWarpScreen extends CustomContainerScreen {
 
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -476,7 +478,7 @@ public class ModernWarpScreen extends CustomContainerScreen {
         for (GuiEventListener listener : this.children()) {
             if (listener instanceof IslandButton islandButton) {
                 islandButton.calculateHoverState(mouseX, mouseY);
-                if (islandButton.isHoveredOrFocused()) {
+                if (islandButton.isHovered()) {
                     hoveredButtons.add(islandButton);
                 }
             }
@@ -485,15 +487,13 @@ public class ModernWarpScreen extends CustomContainerScreen {
         for (int i = 0; i < hoveredButtons.size() - 1; i++) {
             hoveredButtons.get(i).setHovered(false);
         }
-        //TODO search stratum is needed or not
-        graphics.nextStratum();
         renderButtons(graphics, mouseX, mouseY, partialTick);
         // Draw warp fail tooltip
         if (Util.getMillis() <= warpFailTooltipExpiryTime && warpFailMessage != null) {
             List<ClientTooltipComponent> tooltipComponents = List.of(
                     ClientTooltipComponent.create(warpFailMessage.getVisualOrderText())
             );
-            //TODO search stratum is needed or not
+            // Draw the tooltip above the buttons
             graphics.nextStratum();
             graphics.tooltip(
                     Minecraft.getInstance().font,
@@ -587,8 +587,8 @@ public class ModernWarpScreen extends CustomContainerScreen {
             }
         }
 
-        /*FocusNavigationEvent navigationEvent = switch (keyCode) {
-            case InputConstants.KEY_TAB -> this.createTabEvent();
+        FocusNavigationEvent navigationEvent = switch (event.key()) {
+            case InputConstants.KEY_TAB -> this.createTabEvent(!event.hasShiftDown());
             case InputConstants.KEY_RIGHT -> this.createArrowEvent(ScreenDirection.RIGHT);
             case InputConstants.KEY_LEFT -> this.createArrowEvent(ScreenDirection.LEFT);
             case InputConstants.KEY_DOWN -> this.createArrowEvent(ScreenDirection.DOWN);
@@ -596,15 +596,16 @@ public class ModernWarpScreen extends CustomContainerScreen {
             default -> null;
         };
         if (navigationEvent != null) {
-            ComponentPath componentPath = super.nextFocusPath(navigationEvent);
+            ComponentPath componentPath = this.nextFocusPath(navigationEvent);
             if (componentPath == null && navigationEvent instanceof FocusNavigationEvent.TabNavigation) {
                 this.clearFocus();
-                componentPath = super.nextFocusPath(navigationEvent);
+                componentPath = this.nextFocusPath(navigationEvent);
             }
             if (componentPath != null) {
                 this.changeFocus(componentPath);
             }
-        }*/
+            return true;
+        }
         return false;
     }
 
@@ -613,7 +614,7 @@ public class ModernWarpScreen extends CustomContainerScreen {
         // Left click
         if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             for (GuiEventListener listener : this.children().reversed()) {
-                if (listener instanceof CustomContainerButton) {
+                if (listener instanceof CustomContainerButton || listener instanceof TimedMessageButton) {
                     if (listener.mouseClicked(event, isDoubleClick)) {
                         break;
                     }

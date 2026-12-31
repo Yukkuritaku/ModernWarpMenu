@@ -46,7 +46,7 @@ public class WarpButton extends ScaleTransitionButton{
             this.setZLevel(19);
         }
         super.extractContents(graphics, mouseX, mouseY, partialTick);
-        if (this.isHovered){
+        if (this.isHoveredOrFocused()) {
             renderForegroundLayer(graphics, this.foregroundTexture.location());
         }
         if (this.drawWarpLabel && (!SettingsManager.get().general.hideWarpLabelsUntilIslandHovered ||

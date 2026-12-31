@@ -6,13 +6,11 @@ import com.github.yukkuritaku.modernwarpmenu.client.gui.screens.transition.Scale
 import com.github.yukkuritaku.modernwarpmenu.data.layout.texture.LayoutTexture;
 import com.github.yukkuritaku.modernwarpmenu.data.settings.SettingsManager;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.navigation.FocusNavigationEvent;
+import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3x2fStack;
 
 import java.awt.*;
@@ -150,6 +148,10 @@ public class ScaleTransitionButton extends CustomContainerButton{
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
         if (this.visible) {
             this.extractContents(guiGraphics, mouseX, mouseY, partialTick);
+            // Show which button is selected with the keyboard
+            if (this.isFocused()) {
+                renderBorder(guiGraphics, ARGB.white(1.0f));
+            }
             this.tooltip.refreshTooltipForNextRenderPass(
                     guiGraphics,
                     mouseX,
@@ -185,8 +187,12 @@ public class ScaleTransitionButton extends CustomContainerButton{
                 mouseY <= this.scaledYPosition + this.scaledHeight;
     }
 
+    /**
+     * The position on the screen instead of on the grid, arrow key navigation uses this to find the next button
+     */
     @Override
-    public @Nullable ComponentPath nextFocusPath(FocusNavigationEvent event) {
-        return !this.isHovered ? super.nextFocusPath(event) : null;
+    public ScreenRectangle getRectangle() {
+        return new ScreenRectangle((int) this.scaledXPosition, (int) this.scaledYPosition,
+                (int) this.scaledWidth, (int) this.scaledHeight);
     }
 }
